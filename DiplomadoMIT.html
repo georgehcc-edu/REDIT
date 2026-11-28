@@ -110,6 +110,8 @@ th { background: var(--mist); color: var(--ink); font-family: "Space Grotesk", s
 td.code { white-space: nowrap; font-weight: 600; color: var(--ink-2); }
 .refs p { padding-left: 1.4rem; text-indent: -1.4rem; font-size: .95rem; }
 
+.fig { margin: 1rem 0 0; }
+.fig img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 14px; border: 1px solid var(--line); }
 footer { position: relative; z-index: 1; margin-top: 2.6rem; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
 @media (prefers-reduced-motion: no-preference) {
   .phase { animation: rise .5s ease both; }
@@ -143,6 +145,7 @@ footer { position: relative; z-index: 1; margin-top: 2.6rem; padding-top: 18px; 
         <span class="status done">Entregada</span>
         <h3>Revisión transdisciplinaria multireferencial</h3>
         <p>Hilo histórico 1977–2026, seis miradas del fenómeno y referencias sobre la mediación dialógica de la IA en la virtualidad universitaria.</p>
+        <button class="btn" type="button" aria-expanded="false" aria-controls="revision" id="toggle-revision">Desplegar infografía</button>
       </div>
     </li>
     <li class="phase current">
@@ -187,6 +190,17 @@ footer { position: relative; z-index: 1; margin-top: 2.6rem; padding-top: 18px; 
     <div class="box"><h3>Dialógica recursiva</h3><p>Cada resultado vuelve a preguntar por el fenómeno y por el método.</p></div>
     <div class="box"><h3>Integralidad y reflexividad</h3><p>El investigador declara su posición y el uso de la IA en su propio trabajo.</p></div>
   </div>
+
+  <!-- Revisión transdisciplinaria multireferencial: infografía entregada, se despliega al final de la página -->
+  <section class="report" id="revision" hidden aria-labelledby="revision-titulo">
+    <div class="kicker">Fase I · Revisión transdisciplinaria multireferencial</div>
+    <h2 id="revision-titulo">Entramado transcomplejo del fenómeno</h2>
+    <p class="tag">Entregada en el diplomado · Mediación dialógica de la IA en el aula virtual · MSc. George Cárdenas</p>
+    <p>La infografía resume las seis miradas del fenómeno, el núcleo central de la mediación dialógica y el hilo histórico 2020–2026 que sustenta la revisión.</p>
+    <figure class="fig">
+      <img src="img/infografia.png" alt="Entramado transcomplejo del fenómeno: seis miradas (tecnológica, pedagógica, andragógica, socioeconómica, institucional y ética), núcleo central de mediación dialógica de la IA en el aula virtual, e hilo histórico de 2020 a 2026." loading="lazy">
+    </figure>
+  </section>
 
   <!-- Informe de la fase nomotética: se despliega al final de la página -->
   <section class="report" id="informe" hidden aria-labelledby="informe-titulo">
@@ -343,6 +357,18 @@ footer { position: relative; z-index: 1; margin-top: 2.6rem; padding-top: 18px; 
     btn.textContent = abierto ? 'Desplegar informe' : 'Ocultar informe';
     informe.hidden = abierto;
     if (!abierto) informe.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+(function () {
+  var btn = document.getElementById('toggle-revision');
+  var seccion = document.getElementById('revision');
+  if (!btn || !seccion) return;
+  btn.addEventListener('click', function () {
+    var abierto = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', abierto ? 'false' : 'true');
+    btn.textContent = abierto ? 'Desplegar infografía' : 'Ocultar infografía';
+    seccion.hidden = abierto;
+    if (!abierto) seccion.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 })();
 </script>
