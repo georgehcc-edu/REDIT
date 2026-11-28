@@ -1,0 +1,352 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Diplomado MITC: ruta de trabajo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --ink: #1F3F5A;
+  --ink-2: #2F5878;
+  --accent: #E8743B;
+  --mist: #EAF5F9;
+  --aqua: #9FD8E6;
+  --bg: #FFFFFF;
+  --fg: #1B2A37;
+  --muted: #58697A;
+  --line: #D5E4EC;
+  --card: #F6FAFC;
+  --wm-op: .10;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1B26; --fg: #E6F0F5; --muted: #A7BCCB; --line: #27404F;
+    --card: #15283A; --mist: #17303F; --ink: #9FD8E6; --ink-2: #6FB8CC;
+    --accent: #F29A66; --aqua: #2E5C70; --wm-op: .07; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1B26; --fg: #E6F0F5; --muted: #A7BCCB; --line: #27404F;
+  --card: #15283A; --mist: #17303F; --ink: #9FD8E6; --ink-2: #6FB8CC;
+  --accent: #F29A66; --aqua: #2E5C70; --wm-op: .07; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 16px/1.6 Inter, system-ui, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+  position: relative; min-height: 100%;
+}
+
+/* Fondo: logos como marca de agua, transparentes y difuminados en los bordes */
+.bg-logos { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bg-logos img { position: absolute; display: block; height: auto; opacity: var(--wm-op); }
+.bg-logos .red {
+  width: min(58vw, 560px); left: -6vw; top: 8%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+}
+.bg-logos .niat { width: min(46vw, 440px); right: -4vw; bottom: 4%; }
+
+.wrap { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; }
+h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; color: var(--ink); text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(1.8rem, 4.6vw, 2.6rem); margin: 0 0 .4rem; }
+h2 { font-size: 1.45rem; margin: 2.2rem 0 .6rem; }
+h3 { font-size: 1.1rem; margin: 0 0 .3rem; }
+h4 { font-family: "Space Grotesk", system-ui, sans-serif; color: var(--ink); font-size: 1rem; margin: 1.4rem 0 .4rem; }
+p { max-width: 65ch; margin: 0 0 .9rem; }
+.kicker { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.masthead { background: var(--mist); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+.stripe { width: 100%; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink), var(--aqua), var(--accent)); margin-bottom: 16px; }
+.masthead p { color: var(--muted); margin: .2rem 0 0; }
+
+/* Fases */
+.phases { list-style: none; padding: 0; margin: 1.2rem 0 0; position: relative; display: grid; gap: 14px; }
+.phases::before { content: ""; position: absolute; left: 17px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.phase { position: relative; padding-left: 52px; }
+.phase .dot {
+  position: absolute; left: 6px; top: 16px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--ink); display: grid; place-items: center;
+  font: 600 .72rem "Space Grotesk", sans-serif; color: var(--ink);
+}
+.phase.done .dot { background: var(--ink); color: var(--bg); }
+.phase.current .dot { border-color: var(--accent); background: var(--accent); color: #fff; }
+.phase .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.phase .status { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px; }
+.status.done { background: var(--ink); color: var(--bg); }
+.status.now { background: var(--accent); color: #fff; }
+.status.next { background: var(--line); color: var(--fg); }
+.phase p { margin: .3rem 0 0; color: var(--muted); font-size: .95rem; }
+.btn {
+  margin-top: 12px; font: 600 .95rem Inter, system-ui, sans-serif; color: var(--bg); background: var(--ink);
+  border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer;
+}
+.btn:focus-visible, .btn-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn[aria-expanded="true"] { background: var(--accent); color: #fff; }
+
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 1rem; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.box p { color: var(--muted); font-size: .95rem; margin: .3rem 0 0; }
+
+/* Informe desplegable */
+.report { margin-top: 2.4rem; border-top: 3px solid var(--ink); padding-top: 1.2rem; scroll-margin-top: 16px; }
+.report[hidden] { display: none; }
+.report .tag { color: var(--muted); font-size: .9rem; margin: 0 0 .8rem; }
+.report ul, .report ol { max-width: 65ch; padding-left: 1.3rem; margin: 0 0 .9rem; }
+.report li { margin-bottom: .3rem; }
+.report blockquote {
+  margin: 1rem 0; padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0;
+}
+.table-wrap { overflow-x: auto; margin: .6rem 0 1rem; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--mist); color: var(--ink); font-family: "Space Grotesk", sans-serif; font-weight: 600; }
+td.code { white-space: nowrap; font-weight: 600; color: var(--ink-2); }
+.refs p { padding-left: 1.4rem; text-indent: -1.4rem; font-size: .95rem; }
+
+footer { position: relative; z-index: 1; margin-top: 2.6rem; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .phase { animation: rise .5s ease both; }
+  .phase:nth-child(2) { animation-delay: .08s; } .phase:nth-child(3) { animation-delay: .16s; }
+  .phase:nth-child(4) { animation-delay: .24s; } .phase:nth-child(5) { animation-delay: .32s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-logos" aria-hidden="true">
+  <img class="red" src="img/red_t.png" alt="">
+  <img class="niat" src="img/niat_t.png" alt="">
+</div>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="stripe" aria-hidden="true"></div>
+    <div class="kicker">Diplomado · Método Integrador Transcomplejo con IA</div>
+    <h1>Ruta de trabajo del diplomado</h1>
+    <p>Estado de las fases del MITC y del trabajo que se comparte con el equipo. Red de Investigadores de la Transcomplejidad (RED) · Nodo Inteligencia Artificial y Transcomplejidad (NiAT).</p>
+  </header>
+
+  <h2>Fases del Método Integrador Transcomplejo</h2>
+  <ol class="phases">
+    <li class="phase done">
+      <span class="dot">I</span>
+      <div class="card">
+        <span class="status done">Entregada</span>
+        <h3>Revisión transdisciplinaria multireferencial</h3>
+        <p>Hilo histórico 1977–2026, seis miradas del fenómeno y referencias sobre la mediación dialógica de la IA en la virtualidad universitaria.</p>
+      </div>
+    </li>
+    <li class="phase current">
+      <span class="dot">N</span>
+      <div class="card">
+        <span class="status now">En curso</span>
+        <h3>Fase nomotética: primera instrumentación (amplitud)</h3>
+        <p>Justificación, tema de investigación y cuestionario de 48 enunciados en seis categorías. Pendiente: validación de contenido y prueba piloto.</p>
+        <button class="btn" type="button" aria-expanded="false" aria-controls="informe" id="toggle-informe">Desplegar informe</button>
+      </div>
+    </li>
+    <li class="phase">
+      <span class="dot">II</span>
+      <div class="card">
+        <span class="status next">Siguiente</span>
+        <h3>Segunda instrumentación: fase idiográfica (profundidad)</h3>
+        <p>Estudio en profundidad de los casos críticos que identifique la fase nomotética.</p>
+      </div>
+    </li>
+    <li class="phase">
+      <span class="dot">III</span>
+      <div class="card">
+        <span class="status next">Pendiente</span>
+        <h3>Tercera instrumentación: fase del espíritu (transformación)</h3>
+        <p>Lectura de la dimensión transformadora del fenómeno en las instituciones participantes.</p>
+      </div>
+    </li>
+    <li class="phase">
+      <span class="dot">T</span>
+      <div class="card">
+        <span class="status next">Pendiente</span>
+        <h3>Trans-triangulación y destilado de datos</h3>
+        <p>Integración de las tres instrumentaciones en una lectura transcompleja común.</p>
+      </div>
+    </li>
+  </ol>
+
+  <h2>Principios que orientan el trabajo</h2>
+  <div class="grid">
+    <div class="box"><h3>Complementariedad epistémica</h3><p>Ciencias duras, blandas y del espíritu se leen en conjunto.</p></div>
+    <div class="box"><h3>Sinergética relacional</h3><p>El sentido nace de las relaciones entre actores, no de partes aisladas.</p></div>
+    <div class="box"><h3>Dialógica recursiva</h3><p>Cada resultado vuelve a preguntar por el fenómeno y por el método.</p></div>
+    <div class="box"><h3>Integralidad y reflexividad</h3><p>El investigador declara su posición y el uso de la IA en su propio trabajo.</p></div>
+  </div>
+
+  <!-- Informe de la fase nomotética: se despliega al final de la página -->
+  <section class="report" id="informe" hidden aria-labelledby="informe-titulo">
+    <div class="kicker">Fase nomotética · Primera instrumentación</div>
+    <h2 id="informe-titulo">Justificación, tema e instrumento</h2>
+    <p class="tag">Autor: George Cárdenas · Diplomado MITC con IA · 28 de noviembre de 2026</p>
+
+    <p>La fase nomotética aporta amplitud al diagnóstico de la mediación dialógica de la IA en la virtualidad universitaria. Este informe fija su justificación, su tema y el instrumento de aplicación.</p>
+
+    <h4>Justificación: por qué la fase nomotética en este trabajo</h4>
+    <p>La revisión transdisciplinaria multireferencial describe el fenómeno a partir de documentos, pero no mide su extensión. La fase nomotética aporta esa medida con una primera instrumentación de amplitud.</p>
+    <p>Tres razones sustentan su aplicación:</p>
+    <ol>
+      <li>Los datos disponibles son regionales. Los estudios de 2026 (Digital Education Council, 2026; CEIDE-UNAM, 2026) describen el uso de IA en América Latina, pero no la mediación dialógica en las universidades participantes.</li>
+      <li>El estudio previo con 90 docentes midió plataformas, estrategias y contextualización. No recorrió las seis miradas del fenómeno en conjunto; el instrumento nuevo sí lo hace.</li>
+      <li>Perdomo (2020) aplica el MITC con una lógica replicable: encuesta por factores, tablas de contingencia y un atractor nomotético.</li>
+    </ol>
+
+    <h4>Importancia: para quién y para qué</h4>
+    <p>La fase nomotética convierte una lectura documental en una medida que puede priorizar decisiones. Su importancia se ve en tres niveles:</p>
+    <ul>
+      <li>Institucional: identifica qué miradas están más débiles (formación, lineamientos, apoyo técnico) antes de invertir recursos.</li>
+      <li>Tecnopedagógico: ofrece datos de amplitud sobre la mediación dialógica de la IA, hoy discutida sobre todo en términos de acceso y uso.</li>
+      <li>Transcomplejo: aporta la dimensión de amplitud que, junto con la profundidad idiográfica y la transformación del espíritu, completa la trans-triangulación del MITC.</li>
+    </ul>
+    <p>En el MITC, la fase nomotética no se usa sola: sus nudos orientan la fase idiográfica.</p>
+
+    <h4>Tema a investigar</h4>
+    <blockquote>Mediación dialógica de la inteligencia artificial en universidades de Colombia y Venezuela: amplitud de un diagnóstico tecnopedagógico.</blockquote>
+    <p><strong>Objetivo general:</strong> describir la amplitud de la mediación dialógica de la IA en la virtualidad universitaria, según seis miradas, en docentes y estudiantes adultos de las instituciones participantes.</p>
+    <p><strong>Preguntas de investigación:</strong></p>
+    <ol>
+      <li>¿Qué miradas (tecnológica, pedagógica, andragógica, socioeconómica, institucional y ética) presentan menor valoración favorable?</li>
+      <li>¿Existen diferencias de valoración entre docentes, estudiantes adultos y personal de gestión?</li>
+      <li>¿Qué categorías convergen en un mismo nivel de valoración entre instituciones (atractor nomotético)?</li>
+    </ol>
+
+    <h4>Instrumento de aplicación</h4>
+    <p>Cuestionario en línea con 48 enunciados, seis categorías de ocho enunciados cada una. Escala de 1 a 5: 1 nunca, 2 casi nunca, 3 a veces, 4 casi siempre, 5 siempre. La valoración favorable corresponde a 4 y 5.</p>
+    <p>Ficha de datos: rol (docente, estudiante adulto o gestión), institución, área disciplinar y años de experiencia en entornos virtuales.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Categoría</th><th>Código</th><th>Enunciado</th></tr></thead>
+        <tbody>
+          <tr><td>Tecnológica</td><td class="code">T1</td><td>Conozco y utilizo herramientas de IA generativa en mis clases virtuales.</td></tr>
+          <tr><td>Tecnológica</td><td class="code">T2</td><td>La plataforma virtual de mi institución integra herramientas de IA.</td></tr>
+          <tr><td>Tecnológica</td><td class="code">T3</td><td>Tengo acceso estable a equipos y conectividad para usar IA en mis clases.</td></tr>
+          <tr><td>Tecnológica</td><td class="code">T4</td><td>Verifico la calidad y veracidad de las respuestas de la IA antes de usarlas con mis estudiantes.</td></tr>
+          <tr><td>Tecnológica</td><td class="code">T5</td><td>Sé formular instrucciones (prompts) que producen respuestas pedagógicamente útiles.</td></tr>
+          <tr><td>Tecnológica</td><td class="code">T6</td><td>Mis estudiantes tienen acceso a herramientas de IA para su aprendizaje.</td></tr>
+          <tr><td>Tecnológica</td><td class="code">T7</td><td>Uso la IA para retroalimentar o personalizar actividades dentro del LMS.</td></tr>
+          <tr><td>Tecnológica</td><td class="code">T8</td><td>La IA se usa de forma integrada en el entorno virtual, no como recurso aislado.</td></tr>
+          <tr><td>Pedagógica</td><td class="code">P1</td><td>Diseño actividades en las que la IA dialoga con el estudiante y no solo entrega respuestas.</td></tr>
+          <tr><td>Pedagógica</td><td class="code">P2</td><td>Uso la IA para promover el pensamiento crítico y la reflexión sobre lo aprendido.</td></tr>
+          <tr><td>Pedagógica</td><td class="code">P3</td><td>Planifico la mediación de la IA dentro de mi diseño instruccional.</td></tr>
+          <tr><td>Pedagógica</td><td class="code">P4</td><td>Acompaño a mis estudiantes en la formulación de preguntas a la IA.</td></tr>
+          <tr><td>Pedagógica</td><td class="code">P5</td><td>Evalúo los aprendizajes considerando cómo el estudiante usa la IA.</td></tr>
+          <tr><td>Pedagógica</td><td class="code">P6</td><td>La IA ayuda a que el estudiante conecte lo nuevo con lo que ya sabe.</td></tr>
+          <tr><td>Pedagógica</td><td class="code">P7</td><td>Promuevo la construcción colaborativa del conocimiento con apoyo de la IA.</td></tr>
+          <tr><td>Pedagógica</td><td class="code">P8</td><td>Mi uso de la IA responde a una estrategia didáctica intencionada, no a un uso ocasional.</td></tr>
+          <tr><td>Andragógica</td><td class="code">A1</td><td>Reconozco la experiencia previa del estudiante adulto al proponer el uso de la IA.</td></tr>
+          <tr><td>Andragógica</td><td class="code">A2</td><td>La IA apoya la autonomía del estudiante adulto en su aprendizaje.</td></tr>
+          <tr><td>Andragógica</td><td class="code">A3</td><td>Adapto los entornos virtuales a los tiempos y contextos laborales de mis estudiantes.</td></tr>
+          <tr><td>Andragógica</td><td class="code">A4</td><td>Vinculo los contenidos con situaciones reales y aplicables de la vida profesional del estudiante.</td></tr>
+          <tr><td>Andragógica</td><td class="code">A5</td><td>Fomento la autorregulación del aprendizaje con apoyo de herramientas de IA.</td></tr>
+          <tr><td>Andragógica</td><td class="code">A6</td><td>Propicio la participación activa y el diálogo entre estudiantes adultos mediados por IA.</td></tr>
+          <tr><td>Andragógica</td><td class="code">A7</td><td>Ajusto la mediación de la IA según el perfil y la madurez de cada grupo.</td></tr>
+          <tr><td>Andragógica</td><td class="code">A8</td><td>Mis estudiantes sienten que la IA respeta su ritmo y su experiencia.</td></tr>
+          <tr><td>Socioeconómica</td><td class="code">S1</td><td>La institución dispone de recursos suficientes para integrar la IA en la virtualidad.</td></tr>
+          <tr><td>Socioeconómica</td><td class="code">S2</td><td>Mis estudiantes pueden costear las herramientas de IA que se requieren.</td></tr>
+          <tr><td>Socioeconómica</td><td class="code">S3</td><td>Existen brechas de acceso a dispositivos y conectividad entre mis estudiantes.</td></tr>
+          <tr><td>Socioeconómica</td><td class="code">S4</td><td>La IA contribuye a reducir desigualdades de acceso al conocimiento en mi programa.</td></tr>
+          <tr><td>Socioeconómica</td><td class="code">S5</td><td>La IA permite ampliar la cobertura educativa hacia comunidades alejadas.</td></tr>
+          <tr><td>Socioeconómica</td><td class="code">S6</td><td>El contexto socioeconómico de mis estudiantes influye en el uso que hacen de la IA.</td></tr>
+          <tr><td>Socioeconómica</td><td class="code">S7</td><td>La inversión en formación en IA responde a las necesidades reales del personal docente.</td></tr>
+          <tr><td>Socioeconómica</td><td class="code">S8</td><td>Existen convenios o alianzas que facilitan el acceso a herramientas de IA.</td></tr>
+          <tr><td>Institucional</td><td class="code">I1</td><td>Mi institución cuenta con lineamientos claros sobre el uso pedagógico de la IA.</td></tr>
+          <tr><td>Institucional</td><td class="code">I2</td><td>Recibo formación continua en IA y educación virtual por parte de la institución.</td></tr>
+          <tr><td>Institucional</td><td class="code">I3</td><td>Dispongo de acompañamiento técnico y pedagógico cuando lo necesito.</td></tr>
+          <tr><td>Institucional</td><td class="code">I4</td><td>La institución evalúa el impacto de la IA en el aprendizaje.</td></tr>
+          <tr><td>Institucional</td><td class="code">I5</td><td>La IA está incorporada en el plan institucional de educación virtual.</td></tr>
+          <tr><td>Institucional</td><td class="code">I6</td><td>La institución reconoce y valora el trabajo docente que integra la IA en la virtualidad.</td></tr>
+          <tr><td>Institucional</td><td class="code">I7</td><td>Existen espacios institucionales de diálogo y reflexión sobre el uso de la IA.</td></tr>
+          <tr><td>Institucional</td><td class="code">I8</td><td>La institución ha actualizado sus normas académicas frente al uso de IA por estudiantes.</td></tr>
+          <tr><td>Ética</td><td class="code">E1</td><td>Oriento a mis estudiantes sobre el uso responsable y honesto de la IA.</td></tr>
+          <tr><td>Ética</td><td class="code">E2</td><td>Considero la protección de datos personales al usar herramientas de IA.</td></tr>
+          <tr><td>Ética</td><td class="code">E3</td><td>Informo a mis estudiantes cuándo y cómo uso la IA en mis actividades.</td></tr>
+          <tr><td>Ética</td><td class="code">E4</td><td>Reviso sesgos y limitaciones de la IA antes de presentar sus respuestas.</td></tr>
+          <tr><td>Ética</td><td class="code">E5</td><td>Declaro el uso de IA en mis propios trabajos académicos y de investigación.</td></tr>
+          <tr><td>Ética</td><td class="code">E6</td><td>Garantizo que la mediación de la IA no sustituya el criterio ni la voz del estudiante.</td></tr>
+          <tr><td>Ética</td><td class="code">E7</td><td>Me preocupa la dependencia excesiva de la IA en el aprendizaje.</td></tr>
+          <tr><td>Ética</td><td class="code">E8</td><td>Existe un marco de criterios éticos para el uso de la IA en mi institución.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Procedimiento y análisis</h4>
+    <ol>
+      <li><strong>Validez de contenido:</strong> juicio de tres a cinco expertos; V de Aiken de 0,80 o más por enunciado.</li>
+      <li><strong>Prueba piloto:</strong> aplicación a unas 15 personas para ajustar la redacción.</li>
+      <li><strong>Confiabilidad:</strong> alfa de Cronbach global y por categoría; criterio de 0,80 o más.</li>
+      <li><strong>Muestra:</strong> al menos 145 participantes, con docentes y estudiantes adultos de las instituciones participantes.</li>
+      <li><strong>Análisis:</strong> porcentaje favorable por enunciado y categoría; tablas de contingencia (categoría × rol × institución); comparación de patrones entre grupos para identificar el atractor nomotético.</li>
+    </ol>
+    <p>Escala ad hoc de sensibilidad (propuesta, por validar):</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Valoración favorable</th><th>Nivel de sensibilidad</th></tr></thead>
+        <tbody>
+          <tr><td>Menor de 40 %</td><td>Crítica</td></tr>
+          <tr><td>De 40 % a 59 %</td><td>En desarrollo</td></tr>
+          <tr><td>60 % o más</td><td>Consolidada</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Las categorías con menor porcentaje favorable son las debilidades prioritarias. Los casos críticos alimentan la fase idiográfica.</p>
+
+    <h4>Limitaciones y consideraciones éticas</h4>
+    <ul>
+      <li>El instrumento describe percepciones y prácticas declaradas, no conductas observadas.</li>
+      <li>La validez queda pendiente hasta completar la validación de contenido y la prueba piloto.</li>
+      <li>La escala de sensibilidad es una propuesta, no un criterio validado.</li>
+      <li>Los resultados describen a las instituciones participantes; no son generalizables a otras.</li>
+      <li>Consentimiento informado antes de la aplicación, con opción de retirarse en cualquier momento.</li>
+      <li>Anonimato: no se recogen nombres ni datos que identifiquen a la persona.</li>
+      <li>Reflexividad sobre la IA en la propia investigación: declarar su uso, verificar cada cita y revisar la salida antes de incorporarla.</li>
+    </ul>
+
+    <h4>Referencias</h4>
+    <div class="refs">
+      <p>Cárdenas, G., y Guerra, D. (2026). Prácticas tecnopedagógicas para el aprendizaje significativo y el acompañamiento andragógico en entornos virtuales. <em>Aprendizaje Digital</em>, 8(1), 80–112.</p>
+      <p>CEIDE-UNAM. (2026). [Estudio sobre uso de IA en educación superior]. Universidad Nacional Autónoma de México.</p>
+      <p>Digital Education Council. (2026). <em>DEC LATAM Survey 2026</em>.</p>
+      <p>Perdomo, W. A. (2020). Dimensión social de la educación. <em>Revista ITC</em>, 1(1).</p>
+      <p>Rodríguez Jaimes, J. (2010). Método Integrador Transcomplejo. En N. Schavino, C. Villegas, J. Rodríguez, S. Salazar, G. Ruiz, W. Perdomo et al., <em>Investigación transcompleja: De la disimplicidad a la transdisciplinariedad</em>. Ediciones de la Universidad Bicentenaria de Aragua.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Red de Investigadores de la Transcomplejidad (RED) · Nodo Inteligencia Artificial y Transcomplejidad (NiAT).
+  Documento de trabajo para el equipo del diplomado.
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('toggle-informe');
+  var informe = document.getElementById('informe');
+  if (!btn || !informe) return;
+  btn.addEventListener('click', function () {
+    var abierto = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', abierto ? 'false' : 'true');
+    btn.textContent = abierto ? 'Desplegar informe' : 'Ocultar informe';
+    informe.hidden = abierto;
+    if (!abierto) informe.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>
+
+</body></html>
